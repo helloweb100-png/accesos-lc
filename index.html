@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accesos LC | Automatización de portones, cámaras y control de accesos en Torreón</title>
+<meta name="description" content="Accesos LC en Torreón, Coahuila: automatización de portones, plumas vehiculares, cámaras, cerco eléctrico, sistema QR en renta, TAG, GPS y enlaces punto a punto. Soluciones inteligentes para tu seguridad.">
+<meta name="theme-color" content="#060B16">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/png" href="assets/escudo.png">
+<link rel="apple-touch-icon" href="assets/escudo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Accesos LC">
+<meta property="og:title" content="Accesos LC | Tu acceso, bajo tu control">
+<meta property="og:description" content="Portones, plumas vehiculares, cámaras, QR, TAG, GPS y enlaces punto a punto para hogares, empresas y condominios en Torreón.">
+<meta property="og:image" content="assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script defer src="script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Accesos LC",
+  "description": "Automatización de portones, plumas vehiculares, cámaras de seguridad, cerco eléctrico, sistemas QR en renta, TAG, GPS y enlaces punto a punto en Torreón, Coahuila.",
+  "image": "assets/logo.png",
+  "telephone": "+52 871 142 7538",
+  "email": "accesoslc@hotmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Fresno 163, Ampliación Las Julietas",
+    "addressLocality": "Torreón",
+    "addressRegion": "Coahuila",
+    "postalCode": "27296",
+    "addressCountry": "MX"
+  },
+  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "10:00", "closes": "20:00" },
+  "sameAs": ["https://www.tiktok.com/@accesos"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Qué sistema me conviene para mi fraccionamiento o negocio?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de cómo entran tus residentes, visitas y proveedores. Podemos combinar plumas vehiculares, TAG, códigos QR, fotoregistro y cámaras. Cuéntanos tu caso y te proponemos la mejor combinación." } },
+    { "@type": "Question", "name": "¿Rentan sistemas QR?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Ofrecemos sistemas de códigos QR en renta, con códigos temporales o permanentes y registro y control de ingresos." } },
+    { "@type": "Question", "name": "¿Dan mantenimiento a portones y pistones?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Hacemos mantenimiento de pistones hidráulicos, ajustes y revisión de automatismos. Si tu portón se traba, se tarda o hace ruido, lo revisamos." } },
+    { "@type": "Question", "name": "¿Pueden integrar cámaras, GPS y enlaces en un solo proyecto?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Integramos portones, cámaras, accesos, GPS y enlaces punto a punto para que todo funcione conectado y lo controles desde tu celular." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- CARGADOR «ACCESO CONCEDIDO» -->
+<div id="loader" class="loader" role="status" aria-label="Cargando Accesos LC">
+  <div class="ld-half a"></div><div class="ld-half b"></div>
+  <div class="ld-core">
+    <div class="ld-shield">
+      <svg viewBox="0 0 110 110" class="ld-ring" aria-hidden="true"><circle class="bg" cx="55" cy="55" r="50"/><circle class="fg" id="ldFg" cx="55" cy="55" r="50"/></svg>
+      <img src="assets/escudo.png" alt="Escudo de Accesos LC" width="96" height="96">
+    </div>
+    <div class="ld-count" id="ldCount">000</div>
+    <div class="ld-text" id="ldText">VERIFICANDO ACCESO</div>
+  </div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header" id="header">
+  <div class="wrap hd-in">
+    <a class="brand" href="#inicio" aria-label="Accesos LC, ir al inicio"><img src="assets/logo.png" alt="Accesos LC — Soluciones inteligentes para tu seguridad" width="160" height="40"></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#recorrido">Cómo funciona</a>
+      <a href="#equipos">Equipos</a>
+      <a href="#gps">GPS</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-sm hd-cta" href="#contacto" data-wa="Hola Accesos LC, quiero mi cotización.">Quiero mi cotización</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Menú móvil">
+    <a href="#servicios">Servicios</a>
+    <a href="#recorrido">Cómo funciona</a>
+    <a href="#equipos">Equipos</a>
+    <a href="#gps">GPS</a>
+    <a href="#contacto">Contacto</a>
+    <a class="btn" href="#contacto" data-wa="Hola Accesos LC, quiero mi cotización.">Quiero mi cotización</a>
+  </nav>
+</div>
+
+<main id="top">
+
+<!-- S1 HERO -->
+<section class="hero" id="inicio" aria-labelledby="h1">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="hero-floor" aria-hidden="true"></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="hud"><i class="led"></i> SISTEMA ACTIVO · TORREÓN, COAH.</p>
+      <h1 id="h1">
+        <span class="line"><span class="w"><span>Tu</span></span> <span class="w"><span>acceso,</span></span></span>
+        <span class="line grad"><span class="w"><span>bajo</span></span> <span class="w"><span>tu</span></span> <span class="w"><span>control.</span></span></span>
+      </h1>
+      <p class="lead">Automatizamos portones, plumas vehiculares, cámaras, QR, GPS y enlaces punto a punto para hogares, empresas y condominios. Soluciones inteligentes para tu seguridad.</p>
+      <div class="cta-row">
+        <a class="btn btn-lg" href="#contacto" data-wa="Hola Accesos LC, quiero proteger mi acceso. ¿Me pueden asesorar?">Quiero proteger mi acceso <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#recorrido">Ver cómo funciona</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="false">
+      <div class="radar"><i></i><i></i><i></i><span class="sweep"></span></div>
+      <div class="shield-float">
+        <div class="shield-wrap" id="shieldWrap">
+          <svg class="ring-text" viewBox="0 0 300 300" aria-hidden="true">
+            <defs><path id="circ" d="M150,150 m-125,0 a125,125 0 1,1 250,0 a125,125 0 1,1 -250,0"/></defs>
+            <text><textPath href="#circ" startOffset="0">AUTOMATIZACIÓN • SEGURIDAD • CONTROL • MONITOREO • AUTOMATIZACIÓN • SEGURIDAD •</textPath></text>
+          </svg>
+          <img class="shield-img" src="assets/escudo.png" alt="Escudo del logotipo de Accesos LC" width="420" height="420">
+        </div>
+      </div>
+      <div class="orbit" aria-hidden="true">
+        <div class="chip-pos" style="--a:-60deg"><div class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/></svg></div></div>
+        <div class="chip-pos" style="--a:20deg"><div class="chip"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 19h2v2h-2z"/></svg></div></div>
+        <div class="chip-pos" style="--a:110deg"><div class="chip"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div></div>
+        <div class="chip-pos" style="--a:200deg"><div class="chip"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-pluma" aria-hidden="true">
+    <svg viewBox="0 0 220 110"><rect x="10" y="62" width="34" height="42" rx="5" fill="#101C38" stroke="#3C9BFF" stroke-opacity=".5"/><g class="hp-arm"><rect x="30" y="58" width="170" height="9" rx="4.5" fill="url(#hpStripe)"/></g><defs><pattern id="hpStripe" width="24" height="9" patternUnits="userSpaceOnUse"><rect width="12" height="9" fill="#E5372F"/><rect x="12" width="12" height="9" fill="#fff"/></pattern></defs><circle cx="30" cy="62" r="5" fill="#3C9BFF"/></svg>
+    <span class="toast">✓ Acceso concedido</span>
+  </div>
+  <a class="scroll-hint" href="#manifiesto" aria-label="Deslizar hacia abajo"><span>DESLIZA</span><i></i></a>
+</section>
+
+<!-- S2 MARQUESINA + MANIFIESTO -->
+<section class="marq-sec" aria-label="Qué hacemos">
+  <div class="marq-row" aria-hidden="true"><div class="marq-track"><span>AUTOMATIZACIÓN ✦ SEGURIDAD ✦ CONTROL ✦ MONITOREO ✦ </span><span>AUTOMATIZACIÓN ✦ SEGURIDAD ✦ CONTROL ✦ MONITOREO ✦ </span><span>AUTOMATIZACIÓN ✦ SEGURIDAD ✦ CONTROL ✦ MONITOREO ✦ </span><span>AUTOMATIZACIÓN ✦ SEGURIDAD ✦ CONTROL ✦ MONITOREO ✦ </span></div></div>
+  <div class="marq-row rev outline" aria-hidden="true"><div class="marq-track"><span>HOGARES ✦ EMPRESAS ✦ CONDOMINIOS ✦ PLUMAS ✦ CÁMARAS ✦ QR ✦ GPS ✦ ENLACES P2P ✦ </span><span>HOGARES ✦ EMPRESAS ✦ CONDOMINIOS ✦ PLUMAS ✦ CÁMARAS ✦ QR ✦ GPS ✦ ENLACES P2P ✦ </span><span>HOGARES ✦ EMPRESAS ✦ CONDOMINIOS ✦ PLUMAS ✦ CÁMARAS ✦ QR ✦ GPS ✦ ENLACES P2P ✦ </span></div></div>
+</section>
+
+<section class="manifest" id="manifiesto" aria-labelledby="mf-t">
+  <div class="wrap">
+    <p class="eyebrow" id="mf-t">// MANIFIESTO</p>
+    <p class="manifest-text" data-split>Protegemos lo que más te importa. Un solo aliado para tu portón, tus cámaras, tus accesos y tus vehículos: todo conectado, todo desde tu celular.</p>
+  </div>
+</section>
+
+<!-- S3 RECORRIDO STICKY -->
+<section class="recorrido scrub-wrap" id="recorrido" aria-labelledby="rc-t" style="--p:.85">
+  <div class="scrub-stage">
+    <div class="wrap rc-grid">
+      <div class="rc-copy">
+        <p class="eyebrow">// CÓMO FUNCIONA</p>
+        <h2 id="rc-t">Tu acceso, <i>en cuatro pasos.</i></h2>
+        <p class="sub">Del TAG al QR, de la placa al portón: cada entrada se detecta, se identifica, se autoriza y queda registrada.</p>
+        <ol class="rc-steps" id="rcSteps">
+          <li class="rc-step on"><b>01</b><div><h3>Detecta</h3><p>El lector reconoce el TAG o el QR y la cámara sigue al vehículo.</p></div></li>
+          <li class="rc-step on"><b>02</b><div><h3>Identifica</h3><p>El fotoregistro captura la placa y la compara con tu lista.</p></div></li>
+          <li class="rc-step on"><b>03</b><div><h3>Autoriza</h3><p>Si el acceso es válido, se guarda el registro del ingreso.</p></div></li>
+          <li class="rc-step on"><b>04</b><div><h3>Abre</h3><p>La pluma sube, el portón se desliza y el vehículo entra sin detenerse.</p></div></li>
+        </ol>
+        <a class="btn rc-cta" href="#contacto" data-wa="Hola Accesos LC, quiero esto en mi fraccionamiento (pluma, TAG/QR y registro de accesos).">Quiero esto en mi fraccionamiento</a>
+      </div>
+      <figure class="rc-scene">
+        <svg viewBox="0 0 1200 600" id="rcSvg" role="img" aria-label="Animación: un vehículo es detectado, identificado por placa y autorizado; la pluma sube y el portón se abre">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050912"/><stop offset="1" stop-color="#0E1B3A"/></linearGradient>
+            <pattern id="stripe" width="40" height="14" patternUnits="userSpaceOnUse"><rect width="20" height="14" fill="#E5372F"/><rect x="20" width="20" height="14" fill="#fff"/></pattern>
+            <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect width="1200" height="600" fill="url(#sky)"/>
+          <g fill="#C7D0DE" opacity=".55"><circle cx="90" cy="70" r="1.6"/><circle cx="240" cy="40" r="1.2"/><circle cx="410" cy="95" r="1.5"/><circle cx="650" cy="50" r="1.3"/><circle cx="880" cy="80" r="1.6"/><circle cx="1050" cy="45" r="1.2"/><circle cx="1150" cy="110" r="1.4"/></g>
+          <rect y="470" width="1200" height="130" fill="#0A1326"/>
+          <g stroke="#3C9BFF" stroke-opacity=".22"><path d="M0 500h1200M0 535h1200M0 575h1200"/><path d="M100 470 20 600M300 470 260 600M500 470 480 600M700 470 720 600M900 470 960 600M1100 470 1200 600"/></g>
+          <!-- portón -->
+          <g id="gate">
+            <rect x="790" y="250" width="18" height="220" fill="#16254a"/><rect x="1120" y="250" width="18" height="220" fill="#16254a"/>
+            <g id="gateB" style="transform:translateX(120px)"><rect x="950" y="275" width="170" height="195" fill="#12224a" stroke="#3C9BFF" stroke-opacity=".5"/><path stroke="#3C9BFF" stroke-opacity=".4" d="M980 275v195M1010 275v195M1040 275v195M1070 275v195M1100 275v195"/></g>
+            <g id="gateA" style="transform:translateX(-120px)"><rect x="808" y="275" width="142" height="195" fill="#12224a" stroke="#3C9BFF" stroke-opacity=".5"/><path stroke="#3C9BFF" stroke-opacity=".4" d="M838 275v195M868 275v195M898 275v195M928 275v195"/></g>
+          </g>
+          <!-- poste cámara -->
+          <g>
+            <rect x="244" y="230" width="12" height="240" fill="#16254a"/>
+            <g id="cam" style="transform-origin:250px 226px;transform-box:view-box;transform:rotate(22deg)"><rect x="226" y="208" width="52" height="24" rx="6" fill="#C7D0DE"/><circle cx="278" cy="220" r="7" fill="#060B16" stroke="#3C9BFF" stroke-width="2"/><circle cx="234" cy="214" r="3" fill="#E5372F" class="blink"/></g>
+          </g>
+          <!-- lector -->
+          <g>
+            <rect x="512" y="385" width="16" height="85" fill="#16254a"/>
+            <rect x="494" y="322" width="52" height="68" rx="9" fill="#101C38" stroke="#C7D0DE" stroke-opacity=".6"/>
+            <circle id="led" cx="520" cy="340" r="6" fill="#25D366" filter="url(#glow)"/>
+            <g fill="#3C9BFF" opacity=".8"><rect x="505" y="356" width="10" height="10"/><rect x="525" y="356" width="10" height="10"/><rect x="505" y="372" width="10" height="10"/><rect x="520" y="370" width="6" height="6"/></g>
+            <g id="waves" fill="none" stroke="#3C9BFF" stroke-width="2"><circle class="wv" cx="520" cy="352" r="30"/><circle class="wv w2" cx="520" cy="352" r="30"/><circle class="wv w3" cx="520" cy="352" r="30"/></g>
+          </g>
+          <!-- pluma -->
+          <g>
+            <rect x="540" y="402" width="46" height="68" rx="6" fill="#101C38" stroke="#3C9BFF" stroke-opacity=".6"/>
+            <g id="pluma" style="transform-origin:563px 410px;transform-box:view-box;transform:rotate(-80deg)"><rect x="563" y="403" width="230" height="14" rx="7" fill="url(#stripe)"/></g>
+            <circle cx="563" cy="410" r="7" fill="#3C9BFF"/>
+          </g>
+          <!-- auto -->
+          <g id="car" style="transform:translateX(-10px)">
+            <polygon points="496,420 760,380 760,450 496,452" fill="url(#beam)" id="beamPoly"/>
+            <path d="M240 440 L250 410 Q262 392 300 388 L346 386 Q370 358 410 358 L440 358 Q462 360 472 392 L490 402 Q498 410 498 440 Z" fill="#C7D0DE"/>
+            <path d="M360 390 Q378 366 410 366 L436 366 Q452 370 458 392 Z" fill="#0A1326"/>
+            <circle cx="285" cy="452" r="23" fill="#060B16" stroke="#3C9BFF" stroke-width="3"/><circle cx="445" cy="452" r="23" fill="#060B16" stroke="#3C9BFF" stroke-width="3"/>
+            <circle cx="490" cy="418" r="6" fill="#FFE9A8"/>
+            <rect x="226" y="424" width="26" height="12" rx="2" fill="#fff"/>
+            <g id="bracket" fill="none" stroke="#3C9BFF" stroke-width="3"><path d="M218 430v-12h12M260 418h12v12M218 442v12h12M260 454h12v-12" style="transform:translate(-4px,-6px)"/></g>
+          </g>
+          <!-- HUD -->
+          <g id="hud1" font-family="JetBrains Mono, monospace">
+            <rect x="650" y="70" width="270" height="92" rx="12" fill="#060B16" fill-opacity=".85" stroke="#3C9BFF"/>
+            <text x="668" y="96" fill="#93A3C0" font-size="14" letter-spacing="2">PLACA DETECTADA</text>
+            <text id="plateTxt" x="668" y="140" fill="#EAF0FB" font-size="38" font-weight="700" letter-spacing="4">ABC-1234</text>
+          </g>
+          <g id="hud2" font-family="JetBrains Mono, monospace">
+            <rect x="650" y="176" width="270" height="50" rx="12" fill="#06210f" fill-opacity=".9" stroke="#25D366"/>
+            <text x="668" y="208" fill="#25D366" font-size="17" letter-spacing="1">✓ Registro guardado</text>
+          </g>
+          <text id="phaseTxt" x="40" y="60" fill="#3C9BFF" font-family="JetBrains Mono, monospace" font-size="18" letter-spacing="3">04 · ABRE</text>
+        </svg>
+        <figcaption class="rc-cap">Ilustración del flujo de un acceso vehicular. La placa mostrada es un ejemplo.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- S4 SERVICIOS BENTO -->
+<section class="servicios" id="servicios" aria-labelledby="sv-t">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">// SERVICIOS</p>
+      <h2 id="sv-t">Todo el control en la <i>palma de tu mano.</i></h2>
+      <p class="sub">Un solo equipo para instalar, conectar y darle soporte a cada punto de tu acceso.</p>
+    </header>
+    <div class="bento" id="bento">
+
+      <article class="card c-gate">
+        <img class="card-bg" src="assets/img/011-whatsapp-image-20261204-065451.jpg" alt="Instalación de pluma vehicular y portón con baliza LED de aviso" loading="lazy" width="900" height="900">
+        <div class="card-in">
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="4" height="36" fill="#C7D0DE"/><rect x="54" y="14" width="4" height="36" fill="#C7D0DE"/><rect class="gl" x="12" y="20" width="20" height="30" fill="#1F66E0" stroke="#3C9BFF"/><rect class="gr" x="32" y="20" width="20" height="30" fill="#1F66E0" stroke="#3C9BFF"/></svg>
+          <h3>Automatización de portones</h3>
+          <ul><li>Control remoto y aplicación móvil</li><li>Códigos de acceso</li><li>Apertura programada</li><li>Para casas, empresas y fraccionamientos</li></ul>
+          <a class="card-link" href="#contacto" data-wa="Hola Accesos LC, me interesa la automatización de portones.">Cotizar <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card c-cam">
+        <img class="card-side" src="assets/img/006-whatsapp-image-20261204-065439.jpg" alt="Cámara de seguridad PT con luces de disuasión" loading="lazy" width="500" height="500">
+        <div class="card-in">
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="20" width="36" height="24" rx="5" fill="#101C38" stroke="#C7D0DE" stroke-width="2"/><circle cx="26" cy="32" r="7" fill="#060B16" stroke="#3C9BFF" stroke-width="2"/><path d="m44 28 12-6v20l-12-6" fill="none" stroke="#C7D0DE" stroke-width="2"/><circle class="rec" cx="14" cy="26" r="2.5" fill="#E5372F"/></svg>
+          <h3>Cámaras de seguridad</h3>
+          <ul><li>Monitoreo en tiempo real</li><li>Grabación 24/7</li><li>Acceso remoto desde cualquier dispositivo</li></ul>
+          <a class="card-link" href="#contacto" data-wa="Hola Accesos LC, quiero cotizar cámaras de seguridad.">Cotizar <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card c-pluma">
+        <div class="card-in">
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><defs><pattern id="st2" width="12" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#E5372F"/><rect x="6" width="6" height="6" fill="#fff"/></pattern></defs><rect x="8" y="30" width="14" height="24" rx="3" fill="#101C38" stroke="#3C9BFF"/><g class="arm"><rect x="18" y="32" width="40" height="6" rx="3" fill="url(#st2)"/></g></svg>
+          <h3>Plumas vehiculares</h3>
+          <ul><li>Para estacionamientos y accesos</li><li>Acceso fluido y controlado</li></ul>
+          <a class="card-link" href="#contacto" data-wa="Hola Accesos LC, quiero cotizar plumas vehiculares.">Cotizar <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card c-cerco amber">
+        <div class="card-in">
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 20h52M6 32h52M6 44h52" stroke="#FFB320" stroke-width="2"/><path d="M12 14v36M26 14v36M40 14v36M54 14v36" stroke="#C7D0DE" stroke-width="2"/><g class="spark" fill="#FFB320"><circle cx="19" cy="20" r="3"/><circle cx="47" cy="32" r="3"/><circle cx="33" cy="44" r="3"/></g></svg>
+          <h3>Cerco eléctrico</h3>
+          <ul><li>Disuasión y protección perimetral</li><li>Activación y monitoreo permanente</li></ul>
+          <a class="card-link" href="#contacto" data-wa="Hola Accesos LC, quiero cotizar un cerco eléctrico.">Cotizar <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card c-qr">
+        <div class="card-in">
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#EAF0FB" stroke-width="3"><rect x="10" y="10" width="16" height="16"/><rect x="38" y="10" width="16" height="16"/><rect x="10" y="38" width="16" height="16"/></g><g fill="#3C9BFF"><rect x="15" y="15" width="6" height="6"/><rect x="43" y="15" width="6" height="6"/><rect x="15" y="43" width="6" height="6"/><rect x="38" y="38" width="6" height="6"/><rect x="48" y="44" width="6" height="10"/></g><rect class="laser" x="6" y="8" width="52" height="3" fill="#3C9BFF"/></svg>
+          <h3>Sistema QR en renta</h3>
+          <ul><li>Códigos temporales o permanentes</li><li>Registro y control de ingresos</li></ul>
+          <a class="card-link" href="#contacto" data-wa="Hola Accesos LC, quiero rentar un sistema de códigos QR.">Cotizar <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card c-foto">
+        <div class="card-in">
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="26" width="36" height="16" rx="3" fill="#fff"/><text x="32" y="38.5" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" fill="#0B1428">ABC</text><path class="bk" d="M8 20v-8h8M56 20v-8h-8M8 48v8h8M56 48v8h-8" fill="none" stroke="#3C9BFF" stroke-width="3"/></svg>
+          <h3>Fotoregistro vehicular</h3>
+          <ul><li>Captura automática de placas</li><li>Registro y consulta de eventos</li><li>Reportes de accesos</li></ul>
+          <a class="card-link" href="#contacto" data-wa="Hola Accesos LC, quiero información del sistema de fotoregistro vehicular.">Cotizar <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card c-tag">
+        <div class="card-in">
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#3C9BFF" stroke-width="2"><circle class="rp" cx="32" cy="32" r="8"/><circle class="rp r2" cx="32" cy="32" r="8"/><circle class="rp r3" cx="32" cy="32" r="8"/></g><circle cx="32" cy="32" r="5" fill="#EAF0FB"/></svg>
+          <h3>Apertura por TAG</h3>
+          <ul><li>Acceso sin detener el vehículo</li><li>Más fluidez y comodidad</li></ul>
+          <a class="card-link" href="#contacto" data-wa="Hola Accesos LC, quiero cotizar apertura por TAG vehicular.">Cotizar <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card c-mon">
+        <div class="card-in">
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#C7D0DE" stroke-width="2" fill="#0A1326"><rect class="fl" x="6" y="10" width="24" height="18"/><rect class="fl f2" x="34" y="10" width="24" height="18"/><rect class="fl f3" x="6" y="34" width="24" height="18"/><rect class="fl f4" x="34" y="34" width="24" height="18"/></g></svg>
+          <h3>Monitoreo</h3>
+          <ul><li>Centro de monitoreo 24/7</li><li>Alertas en tiempo real</li><li>Respuesta rápida ante eventos</li></ul>
+          <a class="card-link" href="#contacto" data-wa="Hola Accesos LC, quiero información del servicio de monitoreo.">Cotizar <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card c-gps">
+        <div class="card-in">
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 54c14 0 10-16 24-16s10-14 28-14" fill="none" stroke="#3C9BFF" stroke-dasharray="3 4" stroke-width="2"/><g fill="none" stroke="#3C9BFF"><circle class="rp" cx="48" cy="24" r="6"/><circle class="rp r2" cx="48" cy="24" r="6"/></g><circle cx="48" cy="24" r="5" fill="#EAF0FB"/></svg>
+          <h3>GPS con plataforma</h3>
+          <ul><li>Localización en tiempo real</li><li>Historial, geocercas y alertas</li></ul>
+          <a class="card-link" href="#gps">Ver la plataforma <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card c-p2p">
+        <div class="card-in">
+          <svg class="ico wide" viewBox="0 0 300 90" aria-hidden="true"><g stroke="#C7D0DE" stroke-width="3" fill="none"><path d="M30 80V30M20 80h20M30 30l-12-12M30 30l12-12"/><path d="M270 80V30M260 80h20M270 30l-12-12M270 30l12-12"/></g><path id="beamP" d="M42 22Q150 -6 258 22" fill="none" stroke="#3C9BFF" stroke-dasharray="4 6" stroke-width="2"/><circle r="4" fill="#3C9BFF"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#beamP"/></animateMotion></circle><circle r="4" fill="#3C9BFF" opacity=".6"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#beamP"/></animateMotion></circle></svg>
+          <h3>Enlaces punto a punto</h3>
+          <ul><li>Hasta 30 km+ de distancia</li><li>Alta velocidad y estabilidad</li><li>Ideal para cámaras y redes</li></ul>
+          <a class="card-link" href="#contacto" data-wa="Hola Accesos LC, quiero cotizar un enlace punto a punto.">Cotizar <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card c-pist">
+        <img class="card-bg dim" src="assets/img/046-whatsapp-image-20261204-070940.jpg" alt="Mantenimiento de pistón hidráulico de portón" loading="lazy" width="600" height="600">
+        <div class="card-in">
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="26" width="30" height="12" rx="3" fill="#101C38" stroke="#C7D0DE" stroke-width="2"/><rect class="rod" x="34" y="30" width="22" height="4" fill="#3C9BFF"/><circle cx="58" cy="32" r="3" fill="#C7D0DE"/></svg>
+          <h3>Mantenimiento de pistones hidráulicos</h3>
+          <ul><li>Ajustes y revisión de automatismos</li></ul>
+          <a class="card-link" href="#contacto" data-wa="Hola Accesos LC, necesito mantenimiento de pistones hidráulicos de mi portón.">Cotizar <span>→</span></a>
+        </div>
+      </article>
+    </div>
+    <div class="center-cta"><a class="btn btn-lg" href="#contacto" data-wa="Hola Accesos LC, estoy listo para automatizar mi acceso.">Estoy listo para automatizar mi acceso</a></div>
+  </div>
+</section>
+
+<!-- S5 ZOOM INSTALACIONES -->
+<section class="zoom scrub-wrap" id="instalaciones" aria-labelledby="zm-t">
+  <div class="zoom-stick">
+    <div class="zoom-media">
+      <img src="assets/img/011-whatsapp-image-20261204-065451.jpg" alt="Instalación real de acceso vehicular con cámara, pluma con franjas, baliza LED y portón de lamas" loading="lazy" width="1200" height="1200">
+      <div class="zoom-shade"></div>
+      <button class="hot" style="--x:35%;--y:36%" type="button"><i></i><span>Cámara</span></button>
+      <button class="hot" style="--x:59%;--y:51%" type="button"><i></i><span>Pluma vehicular con franjas</span></button>
+      <button class="hot" style="--x:11%;--y:62%" type="button"><i></i><span>Baliza LED de aviso</span></button>
+      <button class="hot" style="--x:76%;--y:58%" type="button"><i></i><span>Portón de lamas</span></button>
+    </div>
+    <div class="zoom-text wrap">
+      <p class="eyebrow">// INSTALACIONES REALES</p>
+      <h2 id="zm-t">No es una simulación. <i>Es tu entrada, funcionando.</i></h2>
+      <p class="sub">Instalaciones reales de pluma, portón y señalización LED para accesos vehiculares.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S6 CATÁLOGO HORIZONTAL (banda clara) -->
+<section class="catalogo hs scrub-wrap" id="equipos" aria-labelledby="ct-t">
+  <div class="hs-stick">
+    <div class="hs-track" id="hsTrack">
+      <div class="hs-intro">
+        <p class="eyebrow dark">// CATÁLOGO</p>
+        <h2 id="ct-t">Equipos que <i>protegen.</i></h2>
+        <p class="sub dark">Hardware confiable, instalado y configurado por nuestro equipo. Desliza para conocerlos.</p>
+        <a class="btn" href="#contacto" data-wa="Hola Accesos LC, quiero cotizar equipos para mi acceso.">Quiero cotizar mis equipos</a>
+      </div>
+      <article class="hs-panel light">
+        <span class="bignum">01</span>
+        <img src="assets/img/003-whatsapp-image-20261204-064538.jpg" alt="Pluma vehicular para control de acceso" loading="lazy" width="800" height="800">
+        <div class="hs-copy"><h3>Pluma vehicular</h3><p>Acceso fluido para estacionamientos y fraccionamientos.</p></div>
+      </article>
+      <article class="hs-panel light">
+        <span class="bignum">02</span>
+        <img src="assets/img/004-whatsapp-image-20261204-064626.jpg" alt="Antena para enlace punto a punto" loading="lazy" width="800" height="800">
+        <div class="hs-copy"><h3>Enlace punto a punto</h3><p>Hasta 30 km+ de alcance, ideal para cámaras y redes.</p></div>
+      </article>
+      <article class="hs-panel darkp">
+        <span class="bignum">03</span>
+        <img src="assets/img/006-whatsapp-image-20261204-065439.jpg" alt="Cámara PT con luces de disuasión" loading="lazy" width="800" height="800">
+        <div class="hs-copy"><h3>Cámara PT con luces de disuasión</h3><p>Detección de vehículos y humanos, a prueba de agua.</p></div>
+      </article>
+      <article class="hs-panel light">
+        <span class="bignum">04</span>
+        <img src="assets/img/037-whatsapp-image-20261204-070858.jpg" alt="Módulo de registro con franjas de pluma instalado" loading="lazy" width="800" height="800">
+        <div class="hs-copy"><h3>Módulo de registro</h3><p>Módulos de registro para ingresos.</p></div>
+      </article>
+      <article class="hs-panel light folleto">
+        <span class="bignum">05</span>
+        <img src="assets/img/001-whatsapp-image-20261204-064314.jpg" alt="Folleto de servicios de Accesos LC" loading="lazy" width="600" height="900">
+        <div class="hs-copy"><h3>El folleto</h3><p>Todos nuestros servicios en una sola hoja.</p><button class="btn btn-sm" type="button" id="openFolleto">Ver el folleto completo</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- S7 TECNOLOGÍAS (pestañas) -->
+<section class="tecno" id="tecnologias" aria-labelledby="tc-t">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">// TECNOLOGÍAS DE ACCESO</p>
+      <h2 id="tc-t">Elige cómo <i>entra tu gente.</i></h2>
+    </header>
+    <div class="tabs" id="tabs">
+      <div class="tablist" role="tablist" aria-label="Tecnologías de acceso">
+        <button role="tab" id="tab-qr" aria-controls="pn-qr" aria-selected="true">QR</button>
+        <button role="tab" id="tab-tag" aria-controls="pn-tag" aria-selected="false" tabindex="-1">TAG</button>
+        <button role="tab" id="tab-pl" aria-controls="pn-pl" aria-selected="false" tabindex="-1">Placas</button>
+      </div>
+      <div class="tabpanels">
+        <div class="tabpanel" role="tabpanel" id="pn-qr" aria-labelledby="tab-qr">
+          <div class="tscene">
+            <svg viewBox="0 0 300 300" role="img" aria-label="Código QR siendo escaneado por un láser">
+              <rect width="300" height="300" rx="24" fill="#0B1428" stroke="#3C9BFF" stroke-opacity=".3"/>
+              <g id="qrCells" transform="translate(60 50)"></g>
+              <rect class="laser-l" x="50" y="48" width="200" height="3" fill="#3C9BFF" filter="url(#glow)"/>
+              <rect x="70" y="262" width="160" height="24" rx="12" fill="#06210f" stroke="#25D366"/><text x="150" y="279" text-anchor="middle" fill="#25D366" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">ACCESO PERMITIDO</text>
+            </svg>
+          </div>
+          <ul class="benefits"><li>Acceso rápido y seguro</li><li>Códigos temporales o permanentes</li><li>Registro y control de ingresos</li></ul>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="pn-tag" aria-labelledby="tab-tag">
+          <div class="tscene">
+            <svg viewBox="0 0 300 300" role="img" aria-label="Lector TAG con ondas y un vehículo que pasa sin detenerse">
+              <rect width="300" height="300" rx="24" fill="#0B1428" stroke="#3C9BFF" stroke-opacity=".3"/>
+              <rect x="0" y="210" width="300" height="90" fill="#0A1326"/>
+              <rect x="226" y="120" width="14" height="90" fill="#16254a"/><rect x="214" y="90" width="38" height="46" rx="8" fill="#101C38" stroke="#C7D0DE"/>
+              <g fill="none" stroke="#3C9BFF" stroke-width="2"><circle class="wv" cx="233" cy="108" r="24"/><circle class="wv w2" cx="233" cy="108" r="24"/><circle class="wv w3" cx="233" cy="108" r="24"/></g>
+              <g class="car-tag"><path d="M20 205 L28 182 Q38 168 66 166 L96 165 Q112 148 138 148 L156 148 Q172 150 180 170 L192 178 Q198 183 198 205 Z" fill="#C7D0DE"/><circle cx="52" cy="212" r="15" fill="#060B16" stroke="#3C9BFF" stroke-width="3"/><circle cx="160" cy="212" r="15" fill="#060B16" stroke="#3C9BFF" stroke-width="3"/><rect x="100" y="158" width="30" height="10" rx="2" fill="#3C9BFF"/></g>
+            </svg>
+          </div>
+          <ul class="benefits"><li>Acceso sin detener el vehículo</li><li>Mayor fluidez y comodidad</li><li>Máxima seguridad</li></ul>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="pn-pl" aria-labelledby="tab-pl">
+          <div class="tscene">
+            <svg viewBox="0 0 300 300" role="img" aria-label="Visor que captura la placa de un vehículo">
+              <rect width="300" height="300" rx="24" fill="#0B1428" stroke="#3C9BFF" stroke-opacity=".3"/>
+              <path d="M40 200 L52 160 Q70 130 120 126 L180 126 Q230 130 248 160 L260 200 Z" fill="#C7D0DE" opacity=".9"/>
+              <rect x="95" y="172" width="110" height="32" rx="5" fill="#fff"/><text x="150" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="20" letter-spacing="3" fill="#0B1428" data-type="ABC-1234">ABC-1234</text>
+              <g fill="none" stroke="#3C9BFF" stroke-width="4"><path d="M80 160v-14h14M220 160v-14h-14M80 216v14h14M220 216v14h-14"/></g>
+              <rect class="scan-h" x="80" y="150" width="140" height="3" fill="#3C9BFF" filter="url(#glow)"/>
+              <text x="150" y="268" text-anchor="middle" fill="#3C9BFF" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">CAPTURA AUTOMÁTICA</text>
+            </svg>
+          </div>
+          <ul class="benefits"><li>Captura automática de placas</li><li>Registro y consulta de eventos</li><li>Reportes y control de accesos</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="center-cta"><a class="btn btn-lg" href="#contacto" data-wa="Hola Accesos LC, quiero rentar mi sistema QR.">Quiero rentar mi sistema QR</a></div>
+  </div>
+</section>
+
+<!-- S8 GPS -->
+<section class="gps" id="gps" aria-labelledby="gp-t">
+  <div class="wrap gps-grid">
+    <div class="gps-visual">
+      <svg class="route" viewBox="0 0 460 420" aria-hidden="true"><path id="routeP" pathLength="1" d="M20 390C130 320 60 220 190 190S330 90 440 40" fill="none" stroke="#3C9BFF" stroke-width="3" stroke-linecap="round"/><circle r="8" fill="#EAF0FB" stroke="#3C9BFF" stroke-width="3"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#routeP"/></animateMotion></circle></svg>
+      <div class="phone-wrap"><div class="phone">
+        <i class="notch"></i>
+        <img src="assets/img/109-whatsapp-image-20261204-071644.jpg" alt="Plataforma de rastreo GPS mostrando vehículos en el mapa desde el celular" loading="lazy" width="500" height="900">
+      </div></div>
+      <span class="gchip g1">Localización en tiempo real</span>
+      <span class="gchip g2">Historial de recorridos</span>
+      <span class="gchip g3">Geocercas y alertas</span>
+    </div>
+    <div class="gps-copy">
+      <p class="eyebrow">// GPS Y RASTREO</p>
+      <h2 id="gp-t">Tu flotilla en el mapa, <i>en tiempo real.</i></h2>
+      <p class="sub">Vendemos GPS con plataforma incluida para que sepas dónde está cada vehículo, qué ruta siguió y cuándo sale de una zona permitida.</p>
+      <a class="btn btn-lg" href="#contacto" data-wa="Hola Accesos LC, quiero ver mis vehículos en el mapa con GPS.">Quiero ver mis vehículos en el mapa</a>
+    </div>
+  </div>
+</section>
+
+<!-- S9 MANTENIMIENTO -->
+<section class="mant" id="mantenimiento" aria-labelledby="mt-t">
+  <div class="wrap mant-grid">
+    <div class="mant-copy">
+      <p class="eyebrow">// SOPORTE TÉCNICO</p>
+      <h2 id="mt-t">Que tu portón <i>nunca se detenga.</i></h2>
+      <p class="sub">Mantenimiento de pistones hidráulicos, ajustes y revisión de automatismos. Si tu portón se traba, se tarda o hace ruido, lo revisamos.</p>
+      <span class="tagchip"><i class="led"></i> Soporte técnico</span>
+      <div><a class="btn btn-lg" href="#contacto" data-wa="Hola Accesos LC, necesito revisar mi portón.">Necesito revisar mi portón</a></div>
+    </div>
+    <div class="mant-photos">
+      <figure class="par p1" data-speed=".08"><img src="assets/img/046-whatsapp-image-20261204-070940.jpg" alt="Técnico cambiando el pistón hidráulico de un portón" loading="lazy" width="700" height="700"></figure>
+      <figure class="par p2" data-speed=".16"><img src="assets/img/083-whatsapp-image-20261204-071004.jpg" alt="Técnico instalando una cámara de seguridad en poste" loading="lazy" width="700" height="700"></figure>
+      <figure class="par p3" data-speed=".24"><img src="assets/img/037-whatsapp-image-20261204-070858.jpg" alt="Módulo de registro con franjas de pluma en obra" loading="lazy" width="700" height="700"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- S10 PARA QUIÉN -->
+<section class="quien" id="clientes" aria-labelledby="qn-t">
+  <div class="wrap">
+    <header class="sec-head"><p class="eyebrow">// PARA QUIÉN</p><h2 id="qn-t">Una solución para <i>cada tipo de acceso.</i></h2></header>
+    <div class="acc" id="acc">
+      <article class="panel is-open" tabindex="0">
+        <svg class="pico" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 10l24 20M14 28v26h36V28M26 54V38h12v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <div class="pin"><h3>Hogares</h3><p>Entra y sal sin bajarte del auto.</p></div>
+      </article>
+      <article class="panel" tabindex="0">
+        <svg class="pico" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54V14h28v40M38 26h16v28M16 22h4M26 22h4M16 32h4M26 32h4M16 42h4M26 42h4M6 54h52" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <div class="pin"><h3>Empresas</h3><p>Controla quién entra, cuándo y con qué vehículo.</p></div>
+      </article>
+      <article class="panel photo" tabindex="0">
+        <img src="assets/img/011-whatsapp-image-20261204-065451.jpg" alt="Acceso de fraccionamiento con pluma y portón" loading="lazy" width="900" height="900">
+        <div class="pin"><h3>Condominios y fraccionamientos</h3><p>Accesos con registro, QR y TAG para residentes y visitas.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- S11 PROCESO -->
+<section class="proceso" id="proceso" aria-labelledby="pr-t">
+  <div class="wrap">
+    <header class="sec-head"><p class="eyebrow">// CÓMO TRABAJAMOS</p><h2 id="pr-t">De la primera plática <i>al soporte diario.</i></h2></header>
+    <ol class="tl" id="tl">
+      <span class="tl-line" aria-hidden="true"></span>
+      <li class="tl-item"><b class="tl-node">01</b><div><h3>Platícanos qué necesitas</h3><p>Escríbenos por WhatsApp y cuéntanos de tu casa, negocio o fraccionamiento.</p></div></li>
+      <li class="tl-item"><b class="tl-node">02</b><div><h3>Te proponemos la solución</h3><p>Armamos la combinación de equipos y tecnología que mejor se adapta a tu acceso.</p></div></li>
+      <li class="tl-item"><b class="tl-node">03</b><div><h3>Instalamos y configuramos</h3><p>Dejamos todo funcionando, conectado y listo para operar desde tu celular.</p></div></li>
+      <li class="tl-item"><b class="tl-node">04</b><div><h3>Te damos soporte y mantenimiento</h3><p>Seguimos contigo con revisiones, ajustes y atención cuando la necesites.</p></div></li>
+    </ol>
+    <div class="center-cta"><a class="btn btn-lg" href="#contacto" data-wa="Hola Accesos LC, empecemos con una plática sobre mi proyecto.">Empecemos con una plática</a></div>
+  </div>
+</section>
+
+<!-- S12 FAQ -->
+<section class="faq" id="faq" aria-labelledby="fq-t">
+  <div class="wrap faq-grid">
+    <header class="sec-head"><p class="eyebrow">// PREGUNTAS FRECUENTES</p><h2 id="fq-t">Resolvemos tus <i>dudas.</i></h2></header>
+    <div class="faq-list">
+      <details open><summary>¿Qué sistema me conviene para mi fraccionamiento o negocio?</summary><div class="ans"><p>Depende de cómo entran tus residentes, visitas y proveedores. Podemos combinar plumas vehiculares, TAG, códigos QR, fotoregistro y cámaras. Cuéntanos tu caso y te proponemos la mejor combinación.</p></div></details>
+      <details><summary>¿Rentan sistemas QR?</summary><div class="ans"><p>Sí. Ofrecemos sistemas de códigos QR en renta, con códigos temporales o permanentes y registro y control de ingresos.</p></div></details>
+      <details><summary>¿Dan mantenimiento a portones y pistones?</summary><div class="ans"><p>Sí. Hacemos mantenimiento de pistones hidráulicos, ajustes y revisión de automatismos. Si tu portón se traba, se tarda o hace ruido, lo revisamos.</p></div></details>
+      <details><summary>¿Pueden integrar cámaras, GPS y enlaces en un solo proyecto?</summary><div class="ans"><p>Sí. Integramos portones, cámaras, accesos, GPS y enlaces punto a punto para que todo funcione conectado y lo controles desde tu celular.</p></div></details>
+      <p class="faq-end">¿Tienes otra pregunta? <a href="#contacto" data-wa="Hola Accesos LC, tengo una pregunta sobre mi proyecto.">Cuéntanos tu caso por WhatsApp</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- S13 CTA FINAL + CONTACTO -->
+<section class="final" id="contacto" aria-labelledby="fn-t">
+  <div class="final-band">
+    <div class="marq-row big" aria-hidden="true"><div class="marq-track"><span>ACCESO CONCEDIDO ✦ ACCESO CONCEDIDO ✦ </span><span>ACCESO CONCEDIDO ✦ ACCESO CONCEDIDO ✦ </span><span>ACCESO CONCEDIDO ✦ ACCESO CONCEDIDO ✦ </span></div></div>
+    <div class="wrap band-in">
+      <h2 id="fn-t">¿Listo para tomar <i>el control?</i></h2>
+      <a class="btn btn-white btn-lg" href="#formulario" data-wa="Hola Accesos LC, sí quiero mi cotización.">Sí, quiero mi cotización</a>
+    </div>
+  </div>
+  <div class="wrap contact-grid" id="formulario">
+    <form class="form" id="form" novalidate>
+      <h3>Cuéntanos qué necesitas</h3>
+      <label>Nombre<input type="text" name="nombre" autocomplete="name" placeholder="Tu nombre" required></label>
+      <label>Teléfono<input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="Tu número de contacto"></label>
+      <label>Servicio de interés
+        <select name="servicio">
+          <option>Automatización de portones</option><option>Cámaras de seguridad</option><option>Plumas vehiculares</option><option>Cerco eléctrico</option><option>Sistema QR en renta</option><option>Fotoregistro vehicular</option><option>Apertura por TAG</option><option>Monitoreo</option><option>GPS con plataforma</option><option>Enlaces punto a punto</option><option>Mantenimiento de pistones hidráulicos</option>
+        </select>
+      </label>
+      <label>Mensaje<textarea name="mensaje" rows="4" placeholder="Cuéntanos de tu casa, negocio o fraccionamiento"></textarea></label>
+      <button class="btn btn-lg" type="submit" data-wa-only>Mándame mi cotización por WhatsApp</button>
+      <p class="form-note" id="formNote" role="status"></p>
+    </form>
+    <div class="contact-cards">
+      <a class="ccard" href="tel:+528711427538"><b>WhatsApp y teléfono</b><span>871 142 7538</span></a>
+      <a class="ccard" href="mailto:accesoslc@hotmail.com"><b>Correo</b><span>accesoslc@hotmail.com</span></a>
+      <div class="ccard"><b>Domicilio</b><span>Av. Fresno 163, Ampliación Las Julietas, Torreón, Coahuila, C.P. 27296</span></div>
+      <div class="ccard"><b>Horario</b><span>10:00 a 20:00 h, corrido</span></div>
+      <a class="ccard" href="https://www.tiktok.com/@accesos" target="_blank" rel="noopener"><b>TikTok</b><span>@accesos</span></a>
+      <div class="ccard"><b>Facebook</b><span>Luis Caldera</span></div>
+      <div class="ccard"><b>Instagram</b><span>Luis Caldera Salazar</span></div>
+    </div>
+    <div class="map"><iframe title="Mapa de Accesos LC en Torreón, Coahuila" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av+Fresno+163+Ampliaci%C3%B3n+Las+Julietas+Torre%C3%B3n+Coahuila&amp;output=embed"></iframe></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap ft-in">
+    <img src="assets/logo.png" alt="Accesos LC" width="150" height="38" loading="lazy">
+    <p>Soluciones inteligentes para tu seguridad.</p>
+    <nav aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#recorrido">Cómo funciona</a><a href="#gps">GPS</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></nav>
+    <small>© <span id="year">2026</span> Accesos LC · Torreón, Coahuila</small>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#contacto" data-wa="Hola Accesos LC, ¿me pueden asesorar?" aria-label="Escríbenos por WhatsApp">
+  <span class="wa-label">¿Hablamos?</span>
+  <span class="wa-btn"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-1.7A13 13 0 1 0 16 3zm0 23.6a10.600 10.600 0 0 1-5.400-1.500l-.4-.2-3.800 1 1-3.700-.3-.4A10.600 10.600 0 1 1 16 26.600zm5.800-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.700 8.700 0 0 1-4.300-3.800c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.700 3.700 0 0 0-1.100 2.700 6.400 6.400 0 0 0 1.300 3.400 14.600 14.600 0 0 0 5.600 4.900c2.100.9 2.900.9 4 .8a3.400 3.400 0 0 0 2.200-1.600 2.700 2.700 0 0 0 .2-1.600c-.1-.1-.3-.2-.7-.4z"/></svg></span>
+</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Folleto de servicios" hidden>
+  <button class="lb-close" id="lbClose" type="button" aria-label="Cerrar folleto">×</button>
+  <div class="lb-scroll"><img src="assets/img/001-whatsapp-image-20261204-064314.jpg" alt="Folleto completo de servicios de Accesos LC" loading="lazy"></div>
+</div>
+
+</body>
+</html>
